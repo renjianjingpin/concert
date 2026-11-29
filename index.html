@@ -362,13 +362,15 @@ html:not(.accessible) #home .paper-sequence,html:not(.accessible) #home .paper-s
 #house-rules-dialog{
   width:min(34rem,calc(100% - 2rem));max-height:calc(100dvh - 2rem);
   overflow:auto;padding:clamp(1rem,4vw,1.5rem);background:var(--ink);color:var(--cream);
-  border:1px solid var(--gold);border-radius:.4rem;font-size:var(--home-detail-font-size);
+  border:1px solid var(--gold);border-radius:.4rem;font-size:calc(var(--home-detail-font-size) + .125rem);
 }
 #house-rules-dialog::backdrop{background:rgba(8,15,27,.78)}
-#house-rules-title{color:var(--gold);font-size:inherit;margin:0 0 .65rem}
+#house-rules-title{color:var(--gold);margin:0 0 .65rem}
 #house-rules-dialog .house-rules{color:inherit;font-size:inherit;line-height:1.45;margin:0}
 #house-rules-dialog .dialog-actions{display:flex;justify-content:center;margin-top:.75rem}
-#house-rules-dialog .cta{gap:.4em;margin:0;min-height:44px}
+#house-rules-dialog .cta{gap:.4em;margin:0;min-height:44px;letter-spacing:.06em}
+#house-rules-title,#house-rules-dialog .cta{font-size:1.2em}
+#house-rules-dialog .cta > span{font-size:inherit}
 #house-rules-dialog .cta[aria-disabled="true"]{opacity:.65;cursor:wait}
 #house-rules-countdown{font-variant-numeric:tabular-nums;text-transform:none;white-space:nowrap}
 @media(max-width:1024px){
@@ -488,6 +490,16 @@ html:not([lang="zh-Hant"]) :is(#nelson-mass-text-reference, #magnificat-text-ref
 
 html[lang="zh-Hant"] #home #title {
   letter-spacing: 0;
+}
+#choir {
+  --choir-text-size: 14px;
+}
+.accessible #choir {
+  --choir-text-size: 1.125rem;
+}
+#choir .section-block > h3 + p.placeholder,
+#choir .choir-names {
+  font-size: var(--choir-text-size);
 }
 #choir .section-block > h3 + p.placeholder {
   font-style: normal;
@@ -892,7 +904,8 @@ Under the guidance and coaching of Mr. Raoul Chan, the group continually strives
   </ul>
   <div class="dialog-actions">
     <button class="cta" type="button" id="close-house-rules" autofocus>
-      <span data-zh-copy="繼續">Continue</span>
+      <span id="house-rules-continue-label" data-zh-copy="繼續">Continue</span>
+      <span id="house-rules-close-label" data-zh-copy="關閉" hidden>Close</span>
       <span id="house-rules-countdown" hidden></span>
     </button>
   </div>
@@ -947,24 +960,31 @@ reduceMotion.addEventListener('change', requestPaper);
 
 const houseRulesDialog = document.getElementById('house-rules-dialog');
 const houseRulesButton = document.getElementById('show-house-rules');
-const houseRulesContinue = document.getElementById('close-house-rules');
+const houseRulesDismiss = document.getElementById('close-house-rules');
+const houseRulesContinueLabel = document.getElementById('house-rules-continue-label');
+const houseRulesCloseLabel = document.getElementById('house-rules-close-label');
 const houseRulesCountdown = document.getElementById('house-rules-countdown');
 const houseRulesStorageKey = 'echoes-house-rules-shown';
 let houseRulesShown = false;
 let pendingButton = null;
 let houseRulesCountdownTimeout;
 
+function stopHouseRulesCountdown() {
+  clearTimeout(houseRulesCountdownTimeout);
+  houseRulesCountdown.hidden = true;
+  houseRulesDismiss.removeAttribute('aria-disabled');
+}
+
 function startHouseRulesCountdown() {
   const chinese = document.documentElement.lang === 'zh-Hant';
   const deadline = performance.now() + 5000;
-  houseRulesContinue.setAttribute('aria-disabled', 'true');
+  houseRulesDismiss.setAttribute('aria-disabled', 'true');
   houseRulesCountdown.hidden = false;
 
   function updateCountdown() {
     const remaining = deadline - performance.now();
     if (remaining <= 0) {
-      houseRulesCountdown.hidden = true;
-      houseRulesContinue.removeAttribute('aria-disabled');
+      stopHouseRulesCountdown();
       return;
     }
     const seconds = Math.ceil(remaining / 1000);
@@ -976,15 +996,17 @@ function startHouseRulesCountdown() {
   updateCountdown();
 }
 
-function showHouseRules() {
-  startHouseRulesCountdown();
+function showHouseRules(withCountdown) {
+  houseRulesContinueLabel.hidden = !withCountdown;
+  houseRulesCloseLabel.hidden = withCountdown;
+  if (withCountdown) startHouseRulesCountdown();
   houseRulesDialog.showModal();
   houseRulesShown = true;
   try { localStorage.setItem(houseRulesStorageKey, 'true'); } catch {}
 }
 
-houseRulesButton.addEventListener('click', showHouseRules);
-houseRulesContinue.addEventListener('click', () => {
+houseRulesButton.addEventListener('click', () => showHouseRules(false));
+houseRulesDismiss.addEventListener('click', () => {
   if (houseRulesCountdown.hidden) houseRulesDialog.close();
 });
 houseRulesDialog.addEventListener('cancel', event => {
@@ -1002,11 +1024,11 @@ document.addEventListener('click', event => {
   event.preventDefault();
   event.stopImmediatePropagation();
   pendingButton = button;
-  showHouseRules();
+  showHouseRules(true);
 }, true);
 
 houseRulesDialog.addEventListener('close', () => {
-  clearTimeout(houseRulesCountdownTimeout);
+  stopHouseRulesCountdown();
   const button = pendingButton;
   pendingButton = null;
   button?.click();
