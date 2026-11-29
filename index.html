@@ -80,14 +80,14 @@ footer{justify-content:flex-end;text-transform:none;letter-spacing:.05em;font-si
 #about .home-details{display:grid;grid-template-columns:1fr;gap:30px}
 
 .hero-choir{margin:12px auto 0}
-.concert-logistics{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;color:var(--cream);font-size:clamp(11px,2vw,15px);margin:10px 0 0}
+.concert-logistics{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;color:var(--cream);margin:10px 0 0}
 .paper-reveal .rule{margin:clamp(8px,2vh,20px) auto;height:clamp(8px,2vh,20px)}
 .paper-reveal .cta{margin-top:clamp(10px,2vh,20px)}
 @media(max-height:600px){.paper-reveal h1{font-size:clamp(24px,8vh,54px)}.paper-reveal{padding:8px 14px}.paper-reveal .rule{display:none}}
 
 .paper-reveal h1,.concert-logistics{font-family:"Baskerville","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-style:italic;font-weight:400}
 .paper-reveal h1{letter-spacing:-.035em}
-.concert-logistics{font-size:clamp(13px,2.1vw,19px)}
+#home .concert-logistics{font-size:var(--home-detail-font-size)}
 .paper-reveal .hero-choir{font-size:clamp(10px,2vw,16px);letter-spacing:.14em}
 .convenor-photo{margin:0;width:max-content;max-width:100%;text-align:center}
 .convenor-photo figcaption{margin-top:.5rem;color:var(--gold);font-size:14px}
@@ -352,15 +352,25 @@ html:not(.accessible) #home .paper-sequence,html:not(.accessible) #home .paper-s
 #home .paper-reveal{position:absolute;inset:0;overflow:auto;padding:8px 12px}
 #home .paper-reveal h1{margin:.16em 0}
 #home .paper-reveal .rule{height:clamp(0px,3cqh,20px);margin:clamp(0px,2cqh,14px) auto}
-.hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,30rem);gap:.45rem;margin-top:clamp(4px,2cqh,18px)}
-#home .hero-actions .cta{margin:0;padding:.55em .85em;width:100%;min-width:0;min-height:44px;justify-content:center}
+.hero-actions{
+  display:flex;justify-content:center;width:min(100%,30rem);margin-top:clamp(4px,2cqh,18px);
+}
+#home .hero-actions .cta{
+  margin:0;padding:.55em .85em;min-width:0;min-height:44px;justify-content:center;
+}
 #home .paper-cue{pointer-events:auto;bottom:8px}
 #home .paper-cue::after{content:none}
 #home [hidden]{display:none}
-#house-rules-dialog{box-sizing:border-box;width:min(34rem,calc(100% - 2rem));max-height:85dvh;background:var(--ink);color:var(--cream);border:1px solid var(--gold);border-radius:6px;padding:1.2rem}
-#house-rules-dialog h2{font-size:1.6rem;margin:0 0 1rem}
-#house-rules-dialog button{min-height:44px;padding:.4rem .9rem;background:var(--ink);color:var(--cream);border:1px solid var(--gold)}
-#house-rules-dialog::backdrop{background:#000a}
+#home .home-house-rules{
+  flex:none;width:min(100%,34rem);margin:clamp(20px,4cqh,36px) auto 0;
+  font-size:var(--home-detail-font-size);
+}
+#home .home-house-rules::before{
+  content:"";display:block;height:1px;margin-bottom:clamp(16px,3cqh,26px);
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+#home .home-house-rules h2{font-size:inherit;margin:0 0 .5rem}
+#home .home-house-rules .house-rules{font-size:inherit;margin:0;text-align:start;line-height:1.45}
 @media(max-width:1024px){
   header,body:has(#home.active) header{height:auto;min-height:0;flex-wrap:wrap;gap:.35rem;padding:.35rem 0}
   header nav{max-width:100%;flex-wrap:wrap}
@@ -384,10 +394,6 @@ html:not(.accessible) #home .paper-sequence,html:not(.accessible) #home .paper-s
   header .brand,body:has(#home.active) header .brand{width:min(100%,340px)}
   header .brand .hku-logo{width:100%}
   .nav-utilities{display:flex;align-items:center;justify-content:center;gap:.65rem}
-  #home .hero-actions{
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,30rem);
-  }
-  #home .hero-actions .cta{width:100%;min-width:0;min-height:44px}
   #home .paper-stage{perspective-origin:50% var(--gate-center,50%)}
   #home .paper-layer{
     --gate-axis:var(--gate-center,50cqh);
@@ -463,9 +469,6 @@ html[lang="en"] .choir-family { text-transform: uppercase; }
   html:not(.accessible) .paper-reveal h1 { font-size: clamp(17px,min(10vw,14cqh),44px); }
 }
 .paper-reveal .hero-concert-subtitle { font-family: Arial,sans-serif; line-height: 1.25; }
-@media(max-width:650px) {
-  html:not(.accessible) .paper-reveal .concert-logistics { font-size: clamp(.75rem,3.35vw,.95rem); }
-}
 #programme .programme-classic .work-heading h3 { font-size: clamp(1.35rem,2.5vw,1.8rem); font-weight: 400; line-height: 1.2; }
 html:not(.accessible) #programme .programme-classic .number { font-size: .95rem; }
 html:not(.accessible) #programme .programme-classic .programme-credits { line-height: 1.4; }
@@ -473,8 +476,6 @@ html:not(.accessible) #programme .programme-classic .programme-credits > div { f
 
 html:not(.accessible) #programme .programme-classic .programme-notes-toggle { font-size: .9rem; text-decoration: none; }
 html:not(.accessible) #programme .programme-classic .intermission h3 { font-size: 1.2rem; font-style: normal; }
-html:not(.accessible) #house-rules-dialog h2 { font-size: 25px; }
-@media(max-width:650px) { html:not(.accessible) #house-rules-dialog h2 { font-size: 22px; } }
 .accessible #programme .programme-classic .work-note { line-height: 1.5; }
 #programme .programme-classic .programme-credits :is(dt, dd) { font: inherit; }
 #programme .programme-classic .programme-credits .programme-ensemble { color: inherit; }
@@ -502,7 +503,43 @@ html[lang="en"] #home #title {
   line-height: 1.2;
   padding-bottom: 0.16em;
 }
-</style></head><body><a class="skip-content" href="#main-content">Skip to main content</a><header><button class="brand" data-page="home" aria-label="Home"><img class="hku-logo" src="./hkuaa.png" alt="Hong Kong University Alumni Association"></button><nav aria-label="Main navigation"><button data-page="home">HOME</button><button data-page="about">ABOUT</button><button data-page="programme">PROGRAMME</button><button data-page="lyrics">LYRICS</button><button data-page="performers">ARTISTS</button><button data-page="choir">CHOIR</button><div class="nav-utilities"><div class="language-control"><button id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><div id="language-options" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-label="繁體中文">中</button></div></div><button id="accessible-view" type="button" aria-pressed="false">Accessible View</button></div></nav></header><main id="main-content" tabindex="-1"><section id="home" class="panel hero" aria-labelledby="title"><div class="paper-sequence"><div class="paper-stage"><div class="paper-reveal"><h1 id="title" class="gold">Echoes of <br>the Golden Age</h1><p class="subtitle hero-choir hero-concert-subtitle" data-zh-copy="巴洛克與古典聲樂之夜">A Baroque and Classical Vocal Night</p><div class="rule" aria-hidden="true"></div><p class="subtitle hero-choir">HONG KONG UNIVERSITY ALUMNI ASSOCIATION CHOIR</p><p class="concert-logistics"><span><span>Date:</span> <time datetime="2026-12-13" data-zh-copy="2026年12月13日（星期日）">13.12.2026 (Sun)</time></span><span>Time: <time datetime="19:30" data-zh-copy="晚上7時30分">7:30 p.m.</time></span><span><span>Venue:</span> <span data-zh-copy="銅鑼灣禮頓道119號中華基督教會公理堂6樓演奏廳">China Congregational Church, 6/F Recital Hall, 119 Leighton Road, Causeway Bay</span></span></p><div class="hero-actions"><button class="cta" data-page="programme">Explore the programme</button><button class="cta" id="show-house-rules" type="button">House Rules</button></div></div><div class="paper-veil"></div><div class="paper-layer" data-depth="0" style="z-index:2"><div class="paper-half left" data-art="0"></div><div class="paper-half right" data-art="0"></div></div><div class="paper-layer" data-depth="1" style="z-index:3"><div class="paper-half left chalice-motif"></div><div class="paper-half right chalice-motif"></div></div><div class="paper-layer" data-depth="2" style="z-index:4"><div class="paper-half left guardian-motif"></div><div class="paper-half right guardian-motif"></div></div><div class="paper-layer" data-depth="3" style="z-index:5"><div class="paper-half left" data-art="3"></div><div class="paper-half right" data-art="3"></div></div><div class="paper-layer" data-depth="4" style="z-index:6"><div class="paper-half left eagle-motif"></div><div class="paper-half right eagle-motif"></div></div><div class="paper-layer" data-depth="5" style="z-index:7"><div class="paper-half left" data-art="4"></div><div class="paper-half right" data-art="4"></div></div><div class="paper-layer" data-depth="6" style="z-index:8"><div class="paper-half left" data-art="5"></div><div class="paper-half right" data-art="5"></div></div><button class="skip-intro" type="button">Skip opening ↘</button><button class="paper-cue" type="button" data-zh-copy="點擊揭幕">Click to unveil</button></div></div></section><section id="about" class="panel inner" aria-labelledby="about-title"><h2 id="about-title" class="gold">ABOUT</h2><div class="home-details"><section class="welcome-message"><h3>Welcome Message</h3><figure class="convenor-photo"><span class="portrait"><span class="portrait-label">Photo<small>lucy.jpeg</small></span><img hidden data-photo="./lucy.jpeg" alt="Choir Convenor"></span></figure><div class="lyric-columns"><div><p class="welcome" data-zh-copy="各位香港大學校友、各位先生、女士：
+#home {
+  --home-detail-font-size: clamp(13px, 2.1vw, 19px);
+  --home-lift: clamp(8px, 3cqh, 24px);
+}
+
+.accessible #home {
+  --home-detail-font-size: 1.125rem;
+}
+
+@media (max-width: 650px) {
+  html:not(.accessible) #home {
+    --home-detail-font-size: clamp(.75rem, 3.35vw, .95rem);
+  }
+}
+
+#home .paper-reveal {
+  justify-content: safe center;
+  padding-bottom: calc(8px + 2 * var(--home-lift) + clamp(8px, 4cqh, 32px));
+}
+
+@media (min-width: 1025px) {
+  #home .paper-layer {
+    translate: 0 calc(-1 * clamp(24px, 7cqh, 54px) - var(--home-lift));
+  }
+}
+</style></head><body><a class="skip-content" href="#main-content">Skip to main content</a><header><button class="brand" data-page="home" aria-label="Home"><img class="hku-logo" src="./hkuaa.png" alt="Hong Kong University Alumni Association"></button><nav aria-label="Main navigation"><button data-page="home">HOME</button><button data-page="about">ABOUT</button><button data-page="programme">PROGRAMME</button><button data-page="lyrics">LYRICS</button><button data-page="performers">ARTISTS</button><button data-page="choir">CHOIR</button><div class="nav-utilities"><div class="language-control"><button id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><div id="language-options" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-label="繁體中文">中</button></div></div><button id="accessible-view" type="button" aria-pressed="false">Accessible View</button></div></nav></header><main id="main-content" tabindex="-1"><section id="home" class="panel hero" aria-labelledby="title"><div class="paper-sequence"><div class="paper-stage"><div class="paper-reveal"><h1 id="title" class="gold">Echoes of <br>the Golden Age</h1><p class="subtitle hero-choir hero-concert-subtitle" data-zh-copy="巴洛克與古典聲樂之夜">A Baroque and Classical Vocal Night</p><div class="rule" aria-hidden="true"></div><p class="subtitle hero-choir">HONG KONG UNIVERSITY ALUMNI ASSOCIATION CHOIR</p><p class="concert-logistics"><span><span>Date:</span> <time datetime="2026-12-13" data-zh-copy="2026年12月13日（星期日）">13.12.2026 (Sun)</time></span><span>Time: <time datetime="19:30" data-zh-copy="晚上7時30分">7:30 p.m.</time></span><span><span>Venue:</span> <span data-zh-copy="銅鑼灣禮頓道119號中華基督教會公理堂6樓演奏廳">China Congregational Church, 6/F Recital Hall, 119 Leighton Road, Causeway Bay</span></span></p><div class="hero-actions">
+  <button class="cta" type="button" data-page="programme">Explore the programme</button>
+</div>
+<section class="home-house-rules" aria-labelledby="house-rules-title">
+  <h2 id="house-rules-title">House Rules</h2>
+  <ul class="house-rules">
+    <li data-zh-copy="請勿飲食">No eating or drinking</li>
+    <li data-zh-copy="演出期間請保持安靜">Please keep quiet during the performance</li>
+    <li data-zh-copy="請在查看音樂會資訊及欣賞演出期間，務必將手機設為靜音模式">Always set your mobile phone to silent mode when viewing concert information or not</li>
+    <li data-zh-copy="未經許可，請勿拍照、錄音或錄影 （謝幕期間除外）">Unauthorized photography, audio and video recordings are NOT allowed except during curtain call</li>
+  </ul>
+</section></div><div class="paper-veil"></div><div class="paper-layer" data-depth="0" style="z-index:2"><div class="paper-half left" data-art="0"></div><div class="paper-half right" data-art="0"></div></div><div class="paper-layer" data-depth="1" style="z-index:3"><div class="paper-half left chalice-motif"></div><div class="paper-half right chalice-motif"></div></div><div class="paper-layer" data-depth="2" style="z-index:4"><div class="paper-half left guardian-motif"></div><div class="paper-half right guardian-motif"></div></div><div class="paper-layer" data-depth="3" style="z-index:5"><div class="paper-half left" data-art="3"></div><div class="paper-half right" data-art="3"></div></div><div class="paper-layer" data-depth="4" style="z-index:6"><div class="paper-half left eagle-motif"></div><div class="paper-half right eagle-motif"></div></div><div class="paper-layer" data-depth="5" style="z-index:7"><div class="paper-half left" data-art="4"></div><div class="paper-half right" data-art="4"></div></div><div class="paper-layer" data-depth="6" style="z-index:8"><div class="paper-half left" data-art="5"></div><div class="paper-half right" data-art="5"></div></div><button class="skip-intro" type="button">Skip opening ↘</button><button class="paper-cue" type="button" data-zh-copy="點擊揭幕">Click to unveil</button></div></div></section><section id="about" class="panel inner" aria-labelledby="about-title"><h2 id="about-title" class="gold">ABOUT</h2><div class="home-details"><section class="welcome-message"><h3>Welcome Message</h3><figure class="convenor-photo"><span class="portrait"><span class="portrait-label">Photo<small>lucy.jpeg</small></span><img hidden data-photo="./lucy.jpeg" alt="Choir Convenor"></span></figure><div class="lyric-columns"><div><p class="welcome" data-zh-copy="各位香港大學校友、各位先生、女士：
 
 歡迎蒞臨香港大學校友會合唱團舉辦的秋季音樂會《黃金年代的回響：巴洛克與古典聲樂之夜》。今晚我們在這12月聖誕佳節的氣氛中，呈獻兩部古典音樂的經典鉅作。對於各位來賓的到來，並一直以來對合唱團活動的支持，我們謹此致以最衷心的感謝。
 
@@ -867,7 +904,7 @@ The HKUAA Choir continues to unite alumni through music, broaden its repertoire,
 
 Under the guidance and coaching of Mr. Raoul Chan, the group continually strives to refine its vocal technique and musicality across a diverse repertoire. FlashTrack warmly welcomes singers eager to explore the world of a cappella singing and dedicate themselves to blending their voices into a cohesive ensemble.</p><h4 data-zh-copy="聲樂指導">Vocal Coach</h4><ul class="choir-names flashtrack-names" role="list">
   <li><span class="choir-given" data-zh-copy="">Raoul</span> <span class="choir-family" data-zh-copy="陳智謙">CHAN</span></li>
-</ul><h4 data-zh-copy="成員">Members</h4><ul class="choir-names flashtrack-names" role="list"><li><span class="choir-given" data-zh-copy="">Shirley Sau-Lan</span> <span class="choir-family" data-zh-copy="陳秀蘭">CHAN</span></li><li><span class="choir-given" data-zh-copy="">Lucy Tsui-Ping</span> <span class="choir-family" data-zh-copy="張翠屏">CHEUNG</span></li><li><span class="choir-given" data-zh-copy="">Sandy King-Yee</span> <span class="choir-family" data-zh-copy="李勁兒">LEE</span></li><li><span class="choir-given" data-zh-copy="">Sabrina Yik-Ting</span> <span class="choir-family" data-zh-copy="李亦婷">LI</span></li><li><span class="choir-given" data-zh-copy="">Sara Chor-Kiu</span> <span class="choir-family" data-zh-copy="崔楚翹">TSUI</span></li><li><span class="choir-given" data-zh-copy="">Aaron Chi-Ming</span> <span class="choir-family" data-zh-copy="吳智明">NG</span></li><li><span class="choir-given" data-zh-copy="">Kenneth Wing-Heng</span> <span class="choir-family" data-zh-copy="馬榮亨">MA</span></li></ul></div></section></main><dialog id="house-rules-dialog" aria-labelledby="house-rules-title"><h2 id="house-rules-title">House Rules</h2><ul class="house-rules"><li data-zh-copy="請勿飲食">No eating or drinking</li><li data-zh-copy="演出期間請保持安靜">Please keep quiet during the performance</li><li data-zh-copy="請在查看音樂會資訊及欣賞演出期間，務必將手機設為靜音模式">Always set your mobile phone to silent mode when viewing concert information or not</li><li data-zh-copy="未經許可，請勿拍照、錄音或錄影 （謝幕期間除外）">Unauthorized photography, audio and video recordings are NOT allowed except during curtain call</li></ul><button id="close-house-rules" type="button" data-zh-copy="關閉">Close</button></dialog><footer><span>Copyright © 2026. All Rights Reserved. Hong Kong University Alumni Association.</span></footer><script>const titles={home:'Home',about:'About',programme:'PROGRAMME',lyrics:'Lyrics',performers:'Artists',choir:'CHOIR',information:'Acknowledgements'};function showPage(id,focus=false){if(id==='main-content'){document.getElementById(id).focus();return;}if(!titles[id])id='home';document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.title=(id==='home'?'':titles[id]+' — ')+'Echoes of the Golden Age';window.scrollTo(0,0);if(focus){const h=document.querySelector('#'+id+' h1, #'+id+' h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#'+b.dataset.page)showPage(b.dataset.page,true);else location.hash=b.dataset.page}));addEventListener('hashchange',()=>showPage(location.hash.slice(1),true));showPage(location.hash.slice(1)||'home');
+</ul><h4 data-zh-copy="成員">Members</h4><ul class="choir-names flashtrack-names" role="list"><li><span class="choir-given" data-zh-copy="">Shirley Sau-Lan</span> <span class="choir-family" data-zh-copy="陳秀蘭">CHAN</span></li><li><span class="choir-given" data-zh-copy="">Lucy Tsui-Ping</span> <span class="choir-family" data-zh-copy="張翠屏">CHEUNG</span></li><li><span class="choir-given" data-zh-copy="">Sandy King-Yee</span> <span class="choir-family" data-zh-copy="李勁兒">LEE</span></li><li><span class="choir-given" data-zh-copy="">Sabrina Yik-Ting</span> <span class="choir-family" data-zh-copy="李亦婷">LI</span></li><li><span class="choir-given" data-zh-copy="">Sara Chor-Kiu</span> <span class="choir-family" data-zh-copy="崔楚翹">TSUI</span></li><li><span class="choir-given" data-zh-copy="">Aaron Chi-Ming</span> <span class="choir-family" data-zh-copy="吳智明">NG</span></li><li><span class="choir-given" data-zh-copy="">Kenneth Wing-Heng</span> <span class="choir-family" data-zh-copy="馬榮亨">MA</span></li></ul></div></section></main><footer><span>Copyright © 2026. All Rights Reserved. Hong Kong University Alumni Association.</span></footer><script>const titles={home:'Home',about:'About',programme:'PROGRAMME',lyrics:'Lyrics',performers:'Artists',choir:'CHOIR',information:'Acknowledgements'};function showPage(id,focus=false){if(id==='main-content'){document.getElementById(id).focus();return;}if(!titles[id])id='home';document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>{if(b.dataset.page===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.title=(id==='home'?'':titles[id]+' — ')+'Echoes of the Golden Age';window.scrollTo(0,0);if(focus){const h=document.querySelector('#'+id+' h1, #'+id+' h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true})}}document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>{if(location.hash==='#'+b.dataset.page)showPage(b.dataset.page,true);else location.hash=b.dataset.page}));addEventListener('hashchange',()=>showPage(location.hash.slice(1),true));showPage(location.hash.slice(1)||'home');
 const paperSeq=document.querySelector('.paper-sequence'),stage=document.querySelector('.paper-stage'),paperLayers=[...document.querySelectorAll('.paper-layer')],reveal=document.querySelector('.paper-reveal'),veil=document.querySelector('.paper-veil'),cue=document.querySelector('.paper-cue');
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');let scheduled=false;
 const clamp=v=>Math.max(0,Math.min(1,v));const smooth=v=>v*v*(3-2*v);
@@ -919,11 +956,6 @@ cue.addEventListener('click', () => {
 });
 skipOpening.addEventListener('click', finishOpening);
 reduceMotion.addEventListener('change', requestPaper);
-const houseRulesDialog = document.getElementById('house-rules-dialog');
-const showHouseRules = document.getElementById('show-house-rules');
-showHouseRules.addEventListener('click', () => houseRulesDialog.showModal());
-document.getElementById('close-house-rules').addEventListener('click', () => houseRulesDialog.close());
-houseRulesDialog.addEventListener('close', () => showHouseRules.focus());
 const openingHeader = document.querySelector('header');
 const openingViewport = window.visualViewport;
 function measureOpening() {
