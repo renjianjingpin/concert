@@ -446,12 +446,16 @@ programme .programme-classic .programme-notes-toggle{
   #programme .programme-classic .work-heading{grid-template-columns:minmax(0,1fr)}
   #programme .programme-classic .programme-credits{margin:0;text-align:left}
   #programme .programme-classic .programme-credits > div{text-align:left}
+  #programme .programme-classic .programme-credits > div:has(> .programme-ensemble){
+    grid-template-columns:6.25em minmax(0,1fr);
+  }
 }
 html.accessible #programme .programme-classic article,
 html.accessible #programme .programme-classic .work-heading{grid-template-columns:minmax(0,1fr)}
 
 /* Typography from the Programme Booklet reference. */
-html:not(.accessible) :is(.welcome-message .welcome,.programme .work-note,main p.placeholder) { text-align: justify; line-height: 1.25; }
+html :is(.welcome-message .welcome,.programme .work-note,main p.placeholder) { text-align: justify; }
+html:not(.accessible) :is(.welcome-message .welcome,.programme .work-note,main p.placeholder) { line-height: 1.25; }
 #choir .choir-names { font-size: 14px; line-height: 1.5; }
 .accessible #choir .choir-names { font-size: 1.125rem; }
 html[lang="en"] .choir-family { text-transform: uppercase; }
