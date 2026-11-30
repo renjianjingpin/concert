@@ -344,11 +344,18 @@ html:not(.accessible) #home .paper-sequence,html:not(.accessible) #home .paper-s
 }
 #home .paper-scene{
   position:relative;overflow:hidden;perspective:1100px;perspective-origin:center;
+  z-index:1;pointer-events:none;
 }
 #home .paper-layer{inset:4%;transform-origin:center}
 #home .paper-half[data-art]{background-position:center}
 #home .paper-reveal{
-  position:absolute;inset:0;overflow:auto;padding:8px 12px;justify-content:safe center;
+  position:absolute;inset:0;display:grid;
+  grid-template:minmax(0,1fr) auto / minmax(0,1fr);
+  gap:4px;padding:8px 12px;overflow:hidden;
+}
+#home .home-hero-content{
+  display:flex;flex-direction:column;align-items:center;justify-content:safe center;
+  min-height:0;overflow:auto;
 }
 #home .paper-reveal h1{margin:.16em 0}
 #home .paper-reveal .rule{height:clamp(0px,3cqh,20px);margin:clamp(0px,2cqh,14px) auto}
@@ -364,15 +371,18 @@ html:not(.accessible) #home .paper-sequence,html:not(.accessible) #home .paper-s
 #home .paper-cue::after{content:none}
 #home [hidden]{display:none}
 #home .home-house-rules{
-  flex:none;width:min(100%,34rem);margin:clamp(20px,4cqh,36px) auto 0;
-  font-size:var(--home-detail-font-size);
+  width:min(100%,44rem);max-height:max(0px,calc(100cqh - 20px));
+  margin:0 auto;overflow:auto;line-height:1.25;
 }
 #home .home-house-rules::before{
-  content:"";display:block;height:1px;margin-bottom:clamp(16px,3cqh,26px);
+  content:"";display:block;height:1px;margin-bottom:.25em;
   background:linear-gradient(90deg,transparent,var(--gold),transparent);
 }
-#home .home-house-rules h2{font-size:inherit;margin:0 0 .5rem}
-#home .home-house-rules .house-rules{font-size:inherit;margin:0;text-align:start;line-height:1.45}
+#home .home-house-rules h2{font-size:inherit;line-height:inherit;margin:0 0 .15em}
+#home .home-house-rules .house-rules{
+  font-size:inherit;line-height:inherit;margin:0;text-align:start;
+}
+#home .house-rules li{margin:0}
 @media(max-width:1024px){
   header,body:has(#home.active) header{height:auto;min-height:0;flex-wrap:wrap;gap:.35rem;padding:.35rem 0}
   header nav{max-width:100%;flex-wrap:wrap}
@@ -491,8 +501,14 @@ html:not([lang="zh-Hant"]) :is(#nelson-mass-text-reference, #magnificat-text-ref
 html[lang="zh-Hant"] #home #title {
   letter-spacing: 0;
 }
-#choir .section-block > h3 + p.placeholder {
+#choir .section-block > h3 + p.placeholder,
+#home .home-house-rules {
+  font-size: 14px;
   font-style: normal;
+}
+.accessible #choir .section-block > h3 + p.placeholder,
+.accessible #home .home-house-rules {
+  font-size: 1.125rem;
 }
 html[lang="en"] #home #title {
   line-height: 1.2;
@@ -518,31 +534,34 @@ html:not([lang="zh-Hant"]) .ave-verum-chinese-credit {
 #nelson-mass-lyrics .lyric-translation > [hidden] {
   display: none;
 }
-html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-flow: row dense;
-  align-items: start;
-  column-gap: clamp(12px, 3vw, 35px);
-  row-gap: 0;
+@media (width > 650px) {
+  html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    align-items: start;
+    column-gap: clamp(12px, 3vw, 35px);
+    row-gap: 0;
+  }
+  html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired > div,
+  html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired .sung-text:not([hidden]) {
+    display: contents;
+  }
+  #nelson-mass-lyrics .nelson-mass-paired > :first-child > h4,
+  #nelson-mass-lyrics .nelson-mass-paired [lang="la"] > .lyric-line {
+    grid-column: 1;
+  }
+  #nelson-mass-lyrics .nelson-mass-paired > :last-child > h4,
+  #nelson-mass-lyrics .nelson-mass-english > .lyric-line {
+    grid-column: 2;
+  }
+  html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired .stanza-start {
+    margin-top: 1em;
+  }
 }
-html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired > div,
-html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired .sung-text:not([hidden]) {
-  display: contents;
-}
-#nelson-mass-lyrics .nelson-mass-paired > :first-child > h4,
-#nelson-mass-lyrics .nelson-mass-paired [lang="la"] > .lyric-line {
-  grid-column: 1;
-}
-#nelson-mass-lyrics .nelson-mass-paired > :last-child > h4,
-#nelson-mass-lyrics .nelson-mass-english > .lyric-line {
-  grid-column: 2;
-}
-html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired .stanza-start {
-  margin-top: 1em;
-}
-</style></head><body><a class="skip-content" href="#main-content">Skip to main content</a><header><button class="brand" data-page="home" aria-label="Home"><img class="hku-logo" src="./hkuaa.png" alt="Hong Kong University Alumni Association"></button><nav aria-label="Main navigation"><button data-page="home">HOME</button><button data-page="about">ABOUT</button><button data-page="programme">PROGRAMME</button><button data-page="lyrics">LYRICS</button><button data-page="performers">ARTISTS</button><button data-page="choir">CHOIR</button><div class="nav-utilities"><div class="language-control"><button id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><div id="language-options" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-label="繁體中文">中</button></div></div><button id="accessible-view" type="button" aria-pressed="false">Accessible View</button></div></nav></header><main id="main-content" tabindex="-1"><section id="home" class="panel hero" aria-labelledby="title"><div class="paper-sequence"><div class="paper-stage"><div class="paper-scene"><div class="paper-reveal"><h1 id="title" class="gold">Echoes of <br>the Golden Age</h1><p class="subtitle hero-choir hero-concert-subtitle" data-zh-copy="巴洛克與古典聲樂之夜">A Baroque and Classical Vocal Night</p><div class="rule" aria-hidden="true"></div><p class="subtitle hero-choir">HONG KONG UNIVERSITY ALUMNI ASSOCIATION CHOIR</p><p class="concert-logistics"><span><span>Date:</span> <time datetime="2026-12-13" data-zh-copy="2026年12月13日（星期日）">13.12.2026 (Sun)</time></span><span>Time: <time datetime="19:30" data-zh-copy="晚上7時30分">7:30 p.m.</time></span><span><span>Venue:</span> <span data-zh-copy="銅鑼灣禮頓道119號中華基督教會公理堂6樓演奏廳">China Congregational Church, 6/F Recital Hall, 119 Leighton Road, Causeway Bay</span></span></p><div class="hero-actions">
+</style></head><body><a class="skip-content" href="#main-content">Skip to main content</a><header><button class="brand" data-page="home" aria-label="Home"><img class="hku-logo" src="./hkuaa.png" alt="Hong Kong University Alumni Association"></button><nav aria-label="Main navigation"><button data-page="home">HOME</button><button data-page="about">ABOUT</button><button data-page="programme">PROGRAMME</button><button data-page="lyrics">LYRICS</button><button data-page="performers">ARTISTS</button><button data-page="choir">CHOIR</button><div class="nav-utilities"><div class="language-control"><button id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><div id="language-options" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-label="繁體中文">中</button></div></div><button id="accessible-view" type="button" aria-pressed="false">Accessible View</button></div></nav></header><main id="main-content" tabindex="-1"><section id="home" class="panel hero" aria-labelledby="title"><div class="paper-sequence"><div class="paper-stage"><div class="paper-reveal"><div class="home-hero-content"><h1 id="title" class="gold">Echoes of <br>the Golden Age</h1><p class="subtitle hero-choir hero-concert-subtitle" data-zh-copy="巴洛克與古典聲樂之夜">A Baroque and Classical Vocal Night</p><div class="rule" aria-hidden="true"></div><p class="subtitle hero-choir">HONG KONG UNIVERSITY ALUMNI ASSOCIATION CHOIR</p><p class="concert-logistics"><span><span>Date:</span> <time datetime="2026-12-13" data-zh-copy="2026年12月13日（星期日）">13.12.2026 (Sun)</time></span><span>Time: <time datetime="19:30" data-zh-copy="晚上7時30分">7:30 p.m.</time></span><span><span>Venue:</span> <span data-zh-copy="銅鑼灣禮頓道119號中華基督教會公理堂6樓演奏廳">China Congregational Church, 6/F Recital Hall, 119 Leighton Road, Causeway Bay</span></span></p><div class="hero-actions">
   <button class="cta" type="button" data-page="programme">Explore the programme</button>
+</div>
 </div>
 <section class="home-house-rules" aria-labelledby="house-rules-title">
   <h2 id="house-rules-title">House Rules</h2>
@@ -552,7 +571,7 @@ html[lang="en"] #nelson-mass-lyrics .nelson-mass-paired .stanza-start {
     <li data-zh-copy="請在查看音樂會資訊及欣賞演出期間，務必將手機設為靜音模式">Always set your mobile phone to silent mode when viewing concert information or not</li>
     <li data-zh-copy="未經許可，請勿拍照、錄音或錄影 （謝幕期間除外）">Unauthorized photography, audio and video recordings are NOT allowed except during curtain call</li>
   </ul>
-</section></div><div class="paper-veil"></div><div class="paper-layer" data-depth="0" style="z-index:2"><div class="paper-half left" data-art="0"></div><div class="paper-half right" data-art="0"></div></div><div class="paper-layer" data-depth="1" style="z-index:3"><div class="paper-half left chalice-motif"></div><div class="paper-half right chalice-motif"></div></div><div class="paper-layer" data-depth="2" style="z-index:4"><div class="paper-half left guardian-motif"></div><div class="paper-half right guardian-motif"></div></div><div class="paper-layer" data-depth="3" style="z-index:5"><div class="paper-half left" data-art="3"></div><div class="paper-half right" data-art="3"></div></div><div class="paper-layer" data-depth="4" style="z-index:6"><div class="paper-half left eagle-motif"></div><div class="paper-half right eagle-motif"></div></div><div class="paper-layer" data-depth="5" style="z-index:7"><div class="paper-half left" data-art="4"></div><div class="paper-half right" data-art="4"></div></div><div class="paper-layer" data-depth="6" style="z-index:8"><div class="paper-half left" data-art="5"></div><div class="paper-half right" data-art="5"></div></div></div><button class="paper-cue" type="button" data-zh-copy="點擊揭幕">Click to unveil</button></div></div></section><section id="about" class="panel inner" aria-labelledby="about-title"><h2 id="about-title" class="gold">ABOUT</h2><div class="home-details"><section class="welcome-message"><h3>Welcome Message</h3><figure class="convenor-photo"><span class="portrait"><span class="portrait-label">Photo<small>lucy.jpeg</small></span><img hidden data-photo="./lucy.jpeg" alt="Choir Convenor"></span></figure><div class="lyric-columns"><div><p class="welcome" data-zh-copy="各位香港大學校友、各位先生、女士：
+</section></div><div class="paper-scene"><div class="paper-veil"></div><div class="paper-layer" data-depth="0" style="z-index:2"><div class="paper-half left" data-art="0"></div><div class="paper-half right" data-art="0"></div></div><div class="paper-layer" data-depth="1" style="z-index:3"><div class="paper-half left chalice-motif"></div><div class="paper-half right chalice-motif"></div></div><div class="paper-layer" data-depth="2" style="z-index:4"><div class="paper-half left guardian-motif"></div><div class="paper-half right guardian-motif"></div></div><div class="paper-layer" data-depth="3" style="z-index:5"><div class="paper-half left" data-art="3"></div><div class="paper-half right" data-art="3"></div></div><div class="paper-layer" data-depth="4" style="z-index:6"><div class="paper-half left eagle-motif"></div><div class="paper-half right eagle-motif"></div></div><div class="paper-layer" data-depth="5" style="z-index:7"><div class="paper-half left" data-art="4"></div><div class="paper-half right" data-art="4"></div></div><div class="paper-layer" data-depth="6" style="z-index:8"><div class="paper-half left" data-art="5"></div><div class="paper-half right" data-art="5"></div></div></div><button class="paper-cue" type="button" data-zh-copy="點擊揭幕">Click to unveil</button></div></div></section><section id="about" class="panel inner" aria-labelledby="about-title"><h2 id="about-title" class="gold">ABOUT</h2><div class="home-details"><section class="welcome-message"><h3>Welcome Message</h3><figure class="convenor-photo"><span class="portrait"><span class="portrait-label">Photo<small>lucy.jpeg</small></span><img hidden data-photo="./lucy.jpeg" alt="Choir Convenor"></span></figure><div class="lyric-columns"><div><p class="welcome" data-zh-copy="各位香港大學校友、各位先生、女士：
 
 歡迎蒞臨香港大學校友會合唱團舉辦的秋季音樂會《黃金年代的回響：巴洛克與古典聲樂之夜》。今晚我們在這12月聖誕佳節的氣氛中，呈獻兩部古典音樂的經典鉅作。對於各位來賓的到來，並一直以來對合唱團活動的支持，我們謹此致以最衷心的感謝。
 
