@@ -559,6 +559,41 @@ html:not([lang="zh-Hant"]) .ave-verum-chinese-credit {
     margin-top: 1em;
   }
 }
+.accessible #home :is(.paper-sequence, .paper-stage) {
+  height: auto;
+  overflow: visible;
+}
+
+.accessible #home .paper-stage {
+  display: block;
+  container-type: normal;
+}
+
+.accessible #home .paper-scene {
+  display: none;
+}
+
+.accessible #home .paper-reveal {
+  position: relative;
+  inset: auto;
+  display: flex;
+  min-height: max(0px, calc(var(--opening-viewport, 100dvh) - var(--header-height, 130px)));
+  gap: 1rem;
+  padding: 1rem;
+  overflow: visible;
+}
+
+.accessible #home .home-hero-content {
+  flex: 1 0 auto;
+  width: 100%;
+  overflow: visible;
+}
+
+.accessible #home .home-house-rules {
+  flex: none;
+  max-height: none;
+  overflow: visible;
+}
 </style></head><body><a class="skip-content" href="#main-content">Skip to main content</a><header><button class="brand" data-page="home" aria-label="Home"><img class="hku-logo" src="./hkuaa.png" alt="Hong Kong University Alumni Association"></button><nav aria-label="Main navigation"><button data-page="home">HOME</button><button data-page="about">ABOUT</button><button data-page="programme">PROGRAMME</button><button data-page="lyrics">LYRICS</button><button data-page="performers">ARTISTS</button><button data-page="choir">CHOIR</button><div class="nav-utilities"><div class="language-control"><button id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><div id="language-options" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-label="繁體中文">中</button></div></div><button id="accessible-view" type="button" aria-pressed="false">Accessible View</button></div></nav></header><main id="main-content" tabindex="-1"><section id="home" class="panel hero" aria-labelledby="title"><div class="paper-sequence"><div class="paper-stage"><div class="paper-reveal"><div class="home-hero-content"><h1 id="title" class="gold">Echoes of <br>the Golden Age</h1><p class="subtitle hero-choir hero-concert-subtitle" data-zh-copy="巴洛克與古典聲樂之夜">A Baroque and Classical Vocal Night</p><div class="rule" aria-hidden="true"></div><p class="subtitle hero-choir">HONG KONG UNIVERSITY ALUMNI ASSOCIATION CHOIR</p><p class="concert-logistics"><span><span>Date:</span> <time datetime="2026-12-13" data-zh-copy="2026年12月13日（星期日）">13.12.2026 (Sun)</time></span><span>Time: <time datetime="19:30" data-zh-copy="晚上7時30分">7:30 p.m.</time></span><span><span>Venue:</span> <span data-zh-copy="銅鑼灣禮頓道119號中華基督教會公理堂6樓演奏廳">China Congregational Church, 6/F Recital Hall, 119 Leighton Road, Causeway Bay</span></span></p><div class="hero-actions">
   <button class="cta" type="button" data-page="programme">Explore the programme</button>
 </div>
