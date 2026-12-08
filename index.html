@@ -99,11 +99,11 @@ footer{justify-content:flex-end;text-transform:none;letter-spacing:.05em;font-si
 .welcome-message .convenor-photo{grid-column:2;grid-row:2}
 body:has(#home.active) main{min-height:0}
 body:has(#home.active) footer{display:none}
-body:has(#home.active) header{min-height:0}
+
 .paper-cue{left:50%;right:auto;transform:translateX(-50%);width:max-content;max-width:90%;padding:12px 20px;background:#080f1bee;border:1px solid #cbb580;font-size:clamp(13px,2vw,17px);font-weight:700;letter-spacing:.17em;pointer-events:none}
 .paper-cue:after{content:"↓";width:auto;height:auto;background:none;margin:5px 0 0;color:#e7c980;font-size:20px}
 @media(max-width:650px){.welcome-message{gap:14px}.welcome-message .convenor-photo .portrait{width:clamp(65px,22vw,100px)}}
-@media(max-height:500px){body:has(#home.active) header{padding:8px 0;gap:4px 20px}.paper-reveal h1{margin:5px auto}.paper-reveal .cta{padding:6px 14px}}
+@media(max-height:500px){header{padding:8px 0;gap:4px 20px}.paper-reveal h1{margin:5px auto}.paper-reveal .cta{padding:6px 14px}}
 
 .skip-content{position:fixed;top:8px;left:8px;z-index:100;padding:12px;background:#fff;color:#000;transform:translateY(-160%)}
 .skip-content:focus{transform:none}
@@ -253,7 +253,7 @@ html[lang="zh-Hant"] .choir-given{display:none}
 
 .nav-utilities{display:contents}
 @media(max-width:650px){
-  header,body:has(#home.active) header{
+  header{
     flex-direction:column;justify-content:center;gap:.4rem;
     height:auto;min-height:0;margin:0 .85rem;padding:.55rem 0;
   }
@@ -304,8 +304,8 @@ html[lang="zh-Hant"] .choir-given{display:none}
   .paper-cue{max-width:calc(100% - 24px);box-sizing:border-box}
 }
 @media(max-width:650px) and (max-height:580px){
-  body:has(#home.active) header{padding:.25rem 0;gap:.22rem}
-  body:has(#home.active) header .brand{width:min(100%,180px)}
+  header{padding:.25rem 0;gap:.22rem}
+  header .brand{width:min(100%,180px)}
 }
 @media(max-width:650px) and (prefers-reduced-motion:reduce){
   html:not(.accessible) #home .paper-sequence{
@@ -326,10 +326,10 @@ header .brand .hku-logo{width:300px;background:transparent}
   header .brand .hku-logo{width:100%}
 }
 @media(max-width:650px) and (max-height:580px){
-  body:has(#home.active) header .brand{width:min(100%,220px)}
+  header .brand{width:min(100%,220px)}
 }
 
-html{scrollbar-gutter:auto;overflow-wrap:anywhere}
+html{scrollbar-gutter:stable;overflow-wrap:anywhere}
 header,header nav{min-width:0}
 header nav>:is(button[data-page],.nav-link){
   display:grid;place-items:center;text-align:center;min-width:0;max-width:100%;
@@ -386,7 +386,7 @@ html:not(.accessible) #home .paper-sequence,html:not(.accessible) #home .paper-s
 }
 #home .house-rules li{margin:0}
 @media(max-width:1024px){
-  header,body:has(#home.active) header{height:auto;min-height:0;flex-wrap:wrap;gap:.35rem;padding:.35rem 0}
+  header{height:auto;min-height:0;flex-wrap:wrap;gap:.35rem;padding:.35rem 0}
   header nav{max-width:100%;flex-wrap:wrap}
   #home .paper-layer{inset:0}
   #home .paper-half[data-art]{background-position:center;background-size:contain}
@@ -404,7 +404,7 @@ html:not(.accessible) #home .paper-sequence,html:not(.accessible) #home .paper-s
 }
 
 @media(max-width:1024px){
-  header .brand,body:has(#home.active) header .brand{width:min(100%,340px)}
+  header .brand{width:min(100%,340px)}
   header .brand .hku-logo{width:100%}
   .nav-utilities{display:flex;align-items:center;justify-content:center;gap:.65rem}
   #about .welcome-message{display:flow-root}
@@ -600,7 +600,7 @@ html:not([lang="zh-Hant"]) .ave-verum-chinese-credit {
   max-height: none;
   overflow: visible;
 }
-</style></head><body><a class="skip-content" href="#main-content">Skip to main content</a><header><button class="brand" data-page="home" aria-label="Home"><img class="hku-logo" src="./hkuaa.png" alt="Hong Kong University Alumni Association"></button><nav aria-label="Main navigation"><button data-page="about">ABOUT</button><button data-page="programme">PROGRAMME</button><button data-page="lyrics">LYRICS</button><button data-page="performers">ARTISTS</button><button data-page="choir">CHOIR</button><a class="nav-link" href="https://www.hkuaa.org.hk/" data-zh-copy="港大校友會">HKUAA</a><div class="nav-utilities"><div class="language-control"><button id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><div id="language-options" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-label="繁體中文">中</button></div></div><button id="accessible-view" type="button" aria-pressed="false">Accessible View</button></div></nav></header><main id="main-content" tabindex="-1"><section id="home" class="panel hero" aria-labelledby="title"><div class="paper-sequence"><div class="paper-stage"><div class="paper-reveal"><div class="home-hero-content"><h1 id="title" class="gold">Echoes of <br>the Golden Age</h1><p class="subtitle hero-choir hero-concert-subtitle" data-zh-copy="巴洛克與古典聲樂之夜">A Baroque and Classical Vocal Night</p><div class="rule" aria-hidden="true"></div><p class="subtitle hero-choir">HONG KONG UNIVERSITY ALUMNI ASSOCIATION CHOIR</p><p class="concert-logistics"><span><span>Date:</span> <time datetime="2026-12-13" data-zh-copy="2026年12月13日（星期日）">13.12.2026 (Sun)</time></span><span>Time: <time datetime="19:30" data-zh-copy="晚上7時30分">7:30 p.m.</time></span><span><span>Venue:</span> <span data-zh-copy="銅鑼灣禮頓道119號中華基督教會公理堂6樓演奏廳">China Congregational Church, 6/F Recital Hall, 119 Leighton Road, Causeway Bay</span></span></p><div class="hero-actions">
+</style></head><body><a class="skip-content" href="#main-content">Skip to main content</a><header><a class="brand" href="https://www.hkuaa.org.hk/" aria-label="HKUAA homepage"><img class="hku-logo" src="./hkuaa.png" alt="Hong Kong University Alumni Association"></a><nav aria-label="Main navigation"><button data-page="home">HOME</button><button data-page="about">ABOUT</button><button data-page="programme">PROGRAMME</button><button data-page="lyrics">LYRICS</button><button data-page="performers">ARTISTS</button><button data-page="choir">CHOIR</button><div class="nav-utilities"><div class="language-control"><button id="language-toggle" type="button" aria-label="Choose language" aria-expanded="false" aria-controls="language-options"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></button><div id="language-options" hidden><button type="button" data-language="en" lang="en" aria-label="English">EN</button><button type="button" data-language="zh-Hant" lang="zh-Hant" aria-label="繁體中文">中</button></div></div><button id="accessible-view" type="button" aria-pressed="false">Accessible View</button></div></nav></header><main id="main-content" tabindex="-1"><section id="home" class="panel hero" aria-labelledby="title"><div class="paper-sequence"><div class="paper-stage"><div class="paper-reveal"><div class="home-hero-content"><h1 id="title" class="gold">Echoes of <br>the Golden Age</h1><p class="subtitle hero-choir hero-concert-subtitle" data-zh-copy="巴洛克與古典聲樂之夜">A Baroque and Classical Vocal Night</p><div class="rule" aria-hidden="true"></div><p class="subtitle hero-choir">HONG KONG UNIVERSITY ALUMNI ASSOCIATION CHOIR</p><p class="concert-logistics"><span><span>Date:</span> <time datetime="2026-12-13" data-zh-copy="2026年12月13日（星期日）">13.12.2026 (Sun)</time></span><span>Time: <time datetime="19:30" data-zh-copy="晚上7時30分">7:30 p.m.</time></span><span><span>Venue:</span> <span data-zh-copy="銅鑼灣禮頓道119號中華基督教會公理堂6樓演奏廳">China Congregational Church, 6/F Recital Hall, 119 Leighton Road, Causeway Bay</span></span></p><div class="hero-actions">
   <button class="cta" type="button" data-page="programme">Explore the programme</button>
 </div>
 </div>
